@@ -1,12 +1,12 @@
 # DevoRoyale
 
-A browser-based 2D multiplayer battle royale, inspired by ZombsRoyale. Players loot boxes for weapons and items, then fight until one is left.
+A browser-based 2D multiplayer shooter, inspired by ZombsRoyale. Two players loot chests for guns and fight it out.
 
-A four-person team built it in May 2025: Victor Casado (team lead), Will Nzeuton, Daniel Park, and Mark Ma. It ran on a DigitalOcean droplet behind nginx at victorcasado.me. That domain now hosts Victor's portfolio, so the game is offline.
+A four-person team built it in spring 2025: Victor Casado (team lead), Will Nzeuton, Daniel Park, and Mark Ma. It ran on a DigitalOcean droplet behind nginx at victorcasado.me. That domain now hosts Victor's portfolio, so the game is offline.
 
 ## How it works
 - **Server:** Node.js and Express serve the pages, with express-session for logins and SQLite for accounts.
-- **Matches:** players join with a room code. A WebSocket server (`ws`) keeps each room's game state separate and caps how many players can join.
+- **Matches:** players join with a room code. A WebSocket server (`ws`) keeps each room's game state separate and caps each room at two players.
 - **Client:** Pixi.js renders the game in the browser.
 
 The design doc is [design.pdf](design.pdf), and the team's build log is [devlog.txt](devlog.txt).
