@@ -1,54 +1,31 @@
-# DevoRoyale by the ChimiChangas
+# DevoRoyale
 
-DevoRoyale is a 2D online multiplayer game inspired by ZombsRoyale. In DevoRoyale, devos will fight to the death with items they have accumulated from looting boxes. But there’s a catch! 
-## Usage Guide
+A browser-based 2D multiplayer battle royale, inspired by ZombsRoyale. Players loot boxes for weapons and items, then fight until one is left.
 
-**Prerequisites**
+A four-person team built it in May 2025: Victor Casado (team lead), Will Nzeuton, Daniel Park, and Mark Ma. It ran on a DigitalOcean droplet behind nginx at victorcasado.me. That domain now hosts Victor's portfolio, so the game is offline.
 
-- Ensure that **Git** is installed on your machine. For help, refer to the following documentation: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
-- Ensure that Node.js is installed on your machine. For help, refer to https://nodejs.org/en/download
+## How it works
+- **Server:** Node.js and Express serve the pages, with express-session for logins and SQLite for accounts.
+- **Matches:** players join with a room code. A WebSocket server (`ws`) keeps each room's game state separate and caps how many players can join.
+- **Client:** Pixi.js renders the game in the browser.
 
-### How to clone/install
-1. In terminal, clone the repository to your local machine or preferably a locally-hosted server:
+The design doc is [design.pdf](design.pdf), and the team's build log is [devlog.txt](devlog.txt).
 
-HTTPS METHOD:
+## Run it locally
+You need Node.js.
 
-```
-https://github.com/Victor-Casado/ChimiChangas__victorc353_chongtianm_danielp461_willn2.git    
-```
-
-SSH METHOD (requires the SSH key):
-
-```
-git@github.com:Victor-Casado/ChimiChangas__victorc353_chongtianm_danielp461_willn2.git
-```
-### Launch Codes
-1. Navigate to project directory:
-
-```
-cd PATH/TO/ChimiChangas__victorc353_chongtianm_danielp461_willn2
-```
-2. Install dependencies
-
-```
+```sh
+git clone https://github.com/Victor-Casado/devoroyale.git
+cd devoroyale
 npm install
+npm start
 ```
 
-3. Configure nginx server at victorcasado.me
-   
-4. Launch the Game
-   
-```
-node app/server.js
+The web server listens on http://localhost:3000 and the WebSocket server on port 8080. The client still points at the old deployment, so before you play, change line 7 of `app/public/js/game.js` to:
 
-> Listening on port: 3000
+```js
+const ws = new WebSocket(`ws://localhost:8080/ws/${roomCode}`);
 ```
 
-
-Chatgpt.com
-May 6th
-Used to generate team flag
-
-Chatgpt.com
-May 22
-Used to generate background image for login screen
+## Credits
+ChatGPT generated the team flag and the login-screen background.

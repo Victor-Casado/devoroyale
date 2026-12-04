@@ -1,26 +1,29 @@
 {
-  "name": "chimichangas__victorc353_chongtianm_danielp461_willn2",
+  "name": "devoroyale",
   "version": "1.0.0",
   "type": "module",
-  "description": "",
-  "main": "index.js",
+  "description": "Browser-based 2D multiplayer battle royale",
+  "main": "app/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
+    "start": "node app/server.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Victor-Casado/ChimiChangas__victorc353_chongtianm_danielp461_willn2.git"
+    "url": "git+https://github.com/Victor-Casado/devoroyale.git"
   },
   "keywords": [
-    "idk"
+    "game",
+    "multiplayer",
+    "websocket",
+    "pixi.js"
   ],
-  "author": "me",
+  "author": "Victor Casado, Will Nzeuton, Daniel Park, Mark Ma",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Victor-Casado/ChimiChangas__victorc353_chongtianm_danielp461_willn2/issues"
+    "url": "https://github.com/Victor-Casado/devoroyale/issues"
   },
-  "homepage": "https://github.com/Victor-Casado/ChimiChangas__victorc353_chongtianm_danielp461_willn2#readme",
+  "homepage": "https://github.com/Victor-Casado/devoroyale#readme",
   "dependencies": {
     "express": "^4.21.2",
     "express-session": "^1.18.1",
