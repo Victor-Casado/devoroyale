@@ -21,11 +21,10 @@ npm install
 npm start
 ```
 
-The web server listens on http://localhost:3000 and the WebSocket server on port 8080. The client still points at the old deployment, so before you play, change line 7 of `app/public/js/game.js` to:
+This starts the web server on port 3000 and the WebSocket server on port 8080. The pages were built for the original deployment, so playing takes the same setup again:
 
-```js
-const ws = new WebSocket(`ws://localhost:8080/ws/${roomCode}`);
-```
+- A reverse proxy that serves the web server under `/devo/` and the WebSocket server under `/ws/`. Every link and script in the pages starts with `/devo/`.
+- The WebSocket address on line 7 of `app/public/js/game.js` changed from `wss://victorcasado.me` to your host.
 
 ## Credits
 ChatGPT generated the team flag and the login-screen background.
